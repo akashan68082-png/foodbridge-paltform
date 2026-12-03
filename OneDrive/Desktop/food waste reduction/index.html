@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodBridge — Rescue Surplus Food, Feed Local Families</title>
+  <meta name="description" content="FoodBridge connects local restaurants, grocery stores, and bakeries with verified NGOs and shelters to rescue surplus food in real time." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome Icons via CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F8FAF7',
+          },
+          boxShadow: {
+            'soft': '0 14px 36px -12px rgba(6, 78, 59, 0.12)',
+            'card': '0 4px 24px -4px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAF7;
+      color: #1E293B;
+    }
+
+    .hero-bg {
+      background-color: #F8FAF7;
+      background-image:
+        radial-gradient(rgba(5, 150, 105, 0.13) 1.25px, transparent 1.25px),
+        radial-gradient(rgba(245, 158, 11, 0.09) 1.25px, #F8FAF7 1.25px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-enter {
+      animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .form-fade {
+      animation: fadeSlide 0.2s ease-out forwards;
+    }
+
+    @keyframes metricFlash {
+      0% { color: #059669; transform: scale(1.03); }
+      100% { color: #0F172A; transform: scale(1); }
+    }
+    .tick-flash {
+      display: inline-block;
+      animation: metricFlash 0.65s ease-out;
+    }
+
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter {
+      animation: toastSlide 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- =========================================================
+       STICKY HEADER NAVBAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 border-b border-emerald-100/90 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-4">
+
+        <!-- FoodBridge Logo -->
+        <a href="#top" class="flex items-center gap-2.5 group rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+            <i class="fa-solid fa-seedling text-lg"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display text-xl font-extrabold tracking-tight text-slate-900">
+              Food<span class="text-emerald-600">Bridge</span>
+            </span>
+            <span class="hidden sm:block text-[11px] font-medium text-slate-500">Surplus to Sustenance</span>
+          </div>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+          <a href="#impact" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700">
+            Live Impact
+          </a>
+          <a href="#how-it-works" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700">
+            How It Works
+          </a>
+          <a href="#partners" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700">
+            For Partners
+          </a>
+        </nav>
+
+        <!-- Login & Sign Up Buttons + Mobile Hamburger -->
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            data-auth-trigger="login"
+            class="hidden sm:inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          >
+            <i class="fa-solid fa-right-to-bracket text-xs"></i>
+            <span>Login</span>
+          </button>
+
+          <button
+            type="button"
+            data-auth-trigger="signup"
+            class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 hover:shadow active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+          >
+            <i class="fa-solid fa-user-plus text-xs"></i>
+            <span>Sign Up</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700"
+          >
+            <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Collapsible Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 py-3 pb-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col space-y-1">
+          <a href="#impact" class="mobile-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">Live Impact</a>
+          <a href="#how-it-works" class="mobile-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">How It Works</a>
+          <a href="#partners" class="mobile-link rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">For Partners</a>
+          <div class="grid grid-cols-2 gap-2 pt-3">
+            <button type="button" data-auth-trigger="login" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-emerald-50">
+              Login
+            </button>
+            <button type="button" data-auth-trigger="signup" class="rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">
+              Sign Up
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =========================================================
+         HERO SECTION (2-Column Grid)
+    ========================================================== -->
+    <section class="hero-bg relative overflow-hidden border-b border-emerald-100 py-14 sm:py-20 lg:py-24">
+      <div aria-hidden="true" class="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-emerald-200/40 blur-3xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-amber-200/40 blur-3xl"></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+
+          <!-- LEFT COLUMN: Headlines, Sub-paragraph, Dual CTAs & Trust Badges -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 shadow-sm">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+              </span>
+              Community Food Rescue Network
+            </div>
+
+            <h1 class="font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl leading-[1.08]">
+              Rescue Surplus Food.
+              <span class="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">
+                Feed Local Families.
+              </span>
+            </h1>
+
+            <p class="max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed">
+              Every day, tons of fresh, edible food go to waste while local shelters struggle to meet demand. FoodBridge connects restaurants, grocery stores, and bakeries with verified NGOs in real time—turning surplus into nourishment.
+            </p>
+
+            <!-- Dual Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <button
+                type="button"
+                data-auth-trigger="signup"
+                data-auth-role="donor"
+                class="inline-flex items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-6 py-3.5 text-base font-semibold text-white shadow-soft transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-700 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+              >
+                <i class="fa-solid fa-hand-holding-heart"></i>
+                <span>Start Donating</span>
+              </button>
+
+              <button
+                type="button"
+                data-auth-trigger="signup"
+                data-auth-role="ngo"
+                class="inline-flex items-center justify-center gap-2.5 rounded-xl border-2 border-amber-400 bg-amber-50 px-6 py-3.5 text-base font-semibold text-amber-900 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-amber-100 hover:border-amber-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+              >
+                <i class="fa-solid fa-location-dot text-amber-600"></i>
+                <span>Find Food Near Me</span>
+              </button>
+            </div>
+
+            <!-- Quick Login Helper & Trust Badges -->
+            <div class="pt-2 space-y-3">
+              <p class="text-sm text-slate-500">
+                Already registered?
+                <button
+                  type="button"
+                  data-auth-trigger="login"
+                  class="font-semibold text-emerald-700 underline-offset-4 hover:text-emerald-800 hover:underline"
+                >
+                  Login to continue to your dashboard →
+                </button>
+              </p>
+
+              <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-500">
+                <span class="inline-flex items-center gap-2">
+                  <i class="fa-solid fa-shield-halved text-emerald-600"></i>
+                  Verified NGOs &amp; Shelters
+                </span>
+                <span class="inline-flex items-center gap-2">
+                  <i class="fa-solid fa-bolt text-amber-500"></i>
+                  Real-Time Pickup Alerts
+                </span>
+                <span class="inline-flex items-center gap-2">
+                  <i class="fa-solid fa-leaf text-emerald-600"></i>
+                  100% Free for Communities
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Live Dispatch Feed Card -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-md">
+              <div aria-hidden="true" class="absolute -right-4 -top-4 h-full w-full rounded-3xl bg-gradient-to-br from-emerald-500/15 to-amber-400/20 rotate-2"></div>
+
+              <div class="relative rounded-3xl border border-emerald-100 bg-white p-6 shadow-soft">
+                <!-- Emerald Dispatch Card Header -->
+                <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 p-6 text-white">
+                  <div class="flex items-center justify-between">
+                    <span class="rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
+                      Live Dispatch Feed
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-100">
+                      <span class="h-2 w-2 rounded-full bg-amber-300 animate-pulse"></span>
+                      Active Today
+                    </span>
+                  </div>
+
+                  <h2 class="mt-4 font-display text-xl font-bold">Zero Waste, Maximum Reach</h2>
+                  <p class="mt-1 text-xs text-emerald-100/90">
+                    Seamless handoffs from commercial kitchens to neighborhood tables.
+                  </p>
+
+                  <!-- Micro-Metrics Flow -->
+                  <div class="mt-5 grid grid-cols-3 gap-2 text-center text-[11px]">
+                    <div class="rounded-xl bg-white/10 p-2.5 backdrop-blur-sm">
+                      <i class="fa-solid fa-box-open mb-1.5 text-sm text-amber-300 block"></i>
+                      <span class="font-semibold block">Post Surplus</span>
+                    </div>
+                    <div class="rounded-xl bg-white/10 p-2.5 backdrop-blur-sm">
+                      <i class="fa-solid fa-bell mb-1.5 text-sm text-amber-300 block"></i>
+                      <span class="font-semibold block">NGO Claims</span>
+                    </div>
+                    <div class="rounded-xl bg-white/10 p-2.5 backdrop-blur-sm">
+                      <i class="fa-solid fa-truck-fast mb-1.5 text-sm text-amber-300 block"></i>
+                      <span class="font-semibold block">Picked Up</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Dummy Rows -->
+                <div class="mt-4 space-y-3">
+                  <div class="flex items-center justify-between rounded-2xl border border-slate-100 bg-slate-50/80 p-3.5">
+                    <div class="flex items-center gap-3">
+                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                        <i class="fa-solid fa-bread-slice"></i>
+                      </div>
+                      <div>
+                        <p class="text-sm font-semibold text-slate-900">Sunrise Bakery • 24 lbs</p>
+                        <p class="text-xs text-slate-500">Artisan loaves &amp; pastries</p>
+                      </div>
+                    </div>
+                    <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
+                      Claimed
+                    </span>
+                  </div>
+
+                  <div class="flex items-center justify-between rounded-2xl border border-emerald-100 bg-emerald-50/60 p-3.5">
+                    <div class="flex items-center gap-3">
+                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                        <i class="fa-solid fa-carrot"></i>
+                      </div>
+                      <div>
+                        <p class="text-sm font-semibold text-slate-900">GreenLeaf Market • 45 lbs</p>
+                        <p class="text-xs text-slate-500">Fresh produce crates • 0.7 mi</p>
+                      </div>
+                    </div>
+                    <span class="rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-800">
+                      Available
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LIVE IMPACT COUNTER
+    ========================================================== -->
+    <section id="impact" class="py-14 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-emerald-800">
+              <span class="h-2 w-2 rounded-full bg-emerald-600 animate-pulse"></span>
+              Real-Time Impact Tracker
+            </span>
+            <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              Every Rescued Bite Adds Up
+            </h2>
+          </div>
+          <p class="text-sm text-slate-500 flex items-center gap-2">
+            <i class="fa-solid fa-wave-square text-emerald-600"></i>
+            Live telemetry updating across local rescue hubs
+          </p>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="group rounded-2xl border-2 border-emerald-200 bg-white p-6 shadow-card transition duration-200 hover:-translate-y-1 hover:shadow-soft">
+            <div class="flex items-start justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700 transition group-hover:bg-emerald-600 group-hover:text-white">
+                <i class="fa-solid fa-scale-balanced text-lg"></i>
+              </div>
+              <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700 border border-emerald-200">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                LIVE
+              </span>
+            </div>
+            <p class="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-500">Pounds of Food Saved</p>
+            <p class="mt-1.5 font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+              <span id="counter-pounds">248,640</span><span class="text-emerald-600">+</span>
+            </p>
+            <p class="mt-2 text-xs font-medium text-emerald-700">Prevented from local landfills</p>
+          </article>
+
+          <article class="group rounded-2xl border border-amber-200/80 bg-white p-6 shadow-card transition duration-200 hover:-translate-y-1 hover:border-amber-300 hover:shadow-soft">
+            <div class="flex items-start justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 transition group-hover:bg-amber-500 group-hover:text-white">
+                <i class="fa-solid fa-utensils text-lg"></i>
+              </div>
+              <span class="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800">+1.2k today</span>
+            </div>
+            <p class="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-500">Meals Distributed</p>
+            <p class="mt-1.5 font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+              <span id="counter-meals">207,200</span><span class="text-amber-500">+</span>
+            </p>
+            <p class="mt-2 text-xs font-medium text-slate-500">Delivered warm &amp; fresh</p>
+          </article>
+
+          <article class="group rounded-2xl border border-emerald-100 bg-white p-6 shadow-card transition duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-soft">
+            <div class="flex items-start justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 transition group-hover:bg-teal-600 group-hover:text-white">
+                <i class="fa-solid fa-store text-lg"></i>
+              </div>
+              <span class="rounded-full bg-teal-50 px-2.5 py-1 text-[11px] font-semibold text-teal-800">Verified</span>
+            </div>
+            <p class="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-500">Active Local Donors</p>
+            <p class="mt-1.5 font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+              <span id="counter-donors">418</span>
+            </p>
+            <p class="mt-2 text-xs font-medium text-slate-500">Restaurants, grocers &amp; bakeries</p>
+          </article>
+
+          <article class="group rounded-2xl border border-emerald-100 bg-white p-6 shadow-card transition duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-soft">
+            <div class="flex items-start justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-600 transition group-hover:bg-orange-500 group-hover:text-white">
+                <i class="fa-solid fa-building text-lg"></i>
+              </div>
+              <span class="rounded-full bg-orange-50 px-2.5 py-1 text-[11px] font-semibold text-orange-800">24/7 Network</span>
+            </div>
+            <p class="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-500">Partner Shelters</p>
+            <p class="mt-1.5 font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+              <span id="counter-shelters">164</span>
+            </p>
+            <p class="mt-2 text-xs font-medium text-slate-500">Food banks &amp; community kitchens</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HOW IT WORKS SECTION
+    ========================================================== -->
+    <section id="how-it-works" class="border-y border-emerald-100 bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-amber-800">
+            Simple 3-Step Bridge
+          </span>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            From Surplus Kitchen to Community Table
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-base text-slate-600">
+            Built for busy store managers and volunteer shelter coordinators with automatic role-based dashboards.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <article class="rounded-2xl border border-emerald-100 bg-canvas p-7 transition duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-card">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white font-display font-extrabold text-lg">1</div>
+            <h3 class="mt-5 font-display text-xl font-bold text-slate-900">Post Available Surplus</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Donors sign in and publish surplus quantities, categories, and pickup windows directly from the Donor Dashboard.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-amber-100 bg-canvas p-7 transition duration-200 hover:-translate-y-1 hover:border-amber-300 hover:shadow-card">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500 text-white font-display font-extrabold text-lg">2</div>
+            <h3 class="mt-5 font-display text-xl font-bold text-slate-900">Real-Time NGO Claiming</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Verified shelters watch the live Firestore feed and claim available food drops instantly with zero phone tag.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-emerald-100 bg-canvas p-7 transition duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-card">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-600 text-white font-display font-extrabold text-lg">3</div>
+            <h3 class="mt-5 font-display text-xl font-bold text-slate-900">Tracked Pickup &amp; Impact</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Donors confirm handoffs with a single click while communities receive fresh meals before expiry.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FOR PARTNERS BANNER
+    ========================================================== -->
+    <section id="partners" class="py-14 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-800 p-8 sm:p-12 text-white shadow-soft">
+          <div aria-hidden="true" class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-amber-400/20 blur-3xl"></div>
+
+          <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+            <div class="max-w-2xl">
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight">
+                Ready to bridge food surplus in your neighborhood?
+              </h2>
+              <p class="mt-2.5 text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+                Create your Donor or NGO account once—FoodBridge remembers your role and routes you straight to your dashboard every visit.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+              <button
+                type="button"
+                data-auth-trigger="signup"
+                data-auth-role="donor"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-amber-300"
+              >
+                <i class="fa-solid fa-sparkles"></i>
+                <span>Create Free Account</span>
+              </button>
+              <button
+                type="button"
+                data-auth-trigger="login"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+              >
+                <span>Partner Login</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="border-t border-emerald-900/10 bg-emerald-950 text-emerald-100">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-white">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <span class="font-display text-lg font-extrabold text-white">FoodBridge</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-xs sm:text-sm text-emerald-200/80">
+          <a href="#impact" class="hover:text-white transition">Live Impact</a>
+          <a href="#how-it-works" class="hover:text-white transition">How It Works</a>
+          <button type="button" data-auth-trigger="login" class="hover:text-white transition">Login</button>
+          <button type="button" data-auth-trigger="signup" class="hover:text-white transition">Sign Up</button>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-emerald-900 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-emerald-300/75">
+        <p>© 2026 FoodBridge Initiative. Fighting hunger and food waste together.</p>
+        <p>Powered by Firebase Authentication &amp; Cloud Firestore.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       AUTHORIZATION MODAL (LOGIN / SIGN-UP + ROLE SELECTOR)
+  ========================================================== -->
+  <div
+    id="auth-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="auth-modal-title"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+  >
+    <div id="auth-backdrop" class="fixed inset-0 bg-slate-950/55 backdrop-blur-sm"></div>
+
+    <div class="modal-enter relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-2xl">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-slate-100 px-6 pt-5 pb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <div>
+            <h2 id="auth-modal-title" class="font-display text-lg font-extrabold text-slate-900">
+              Welcome to FoodBridge
+            </h2>
+            <p id="auth-modal-subtitle" class="text-xs text-slate-500">
+              Sign in to access your role dashboard
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="auth-close-btn"
+          type="button"
+          aria-label="Close authentication modal"
+          class="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+        >
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-6">
+        <!-- Login / Create Account Segmented Toggle -->
+        <div role="tablist" aria-label="Authentication Mode" class="grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200 bg-slate-100 p-1">
+          <button
+            id="mode-login-btn"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="login-form"
+            class="rounded-xl bg-white py-2.5 text-sm font-bold text-emerald-700 shadow-sm transition"
+          >
+            Login
+          </button>
+          <button
+            id="mode-signup-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="signup-form"
+            class="rounded-xl py-2.5 text-sm font-semibold text-slate-600 transition hover:text-slate-900"
+          >
+            Sign Up
+          </button>
+        </div>
+
+        <!-- Inline Auth Error / Status Alert -->
+        <div id="auth-error-box" class="hidden mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-800 flex items-start gap-2">
+          <i class="fa-solid fa-circle-exclamation mt-0.5 text-rose-600"></i>
+          <span id="auth-error-text"></span>
+        </div>
+
+        <!-- FORM 1: LOGIN -->
+        <form id="login-form" role="tabpanel" aria-labelledby="mode-login-btn" class="form-fade mt-5 space-y-4">
+          <div>
+            <label for="login-email" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Email Address
+            </label>
+            <div class="relative mt-1.5">
+              <i class="fa-solid fa-envelope pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input
+                id="login-email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="you@organization.org"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Password
+            </label>
+            <div class="relative mt-1.5">
+              <i class="fa-solid fa-lock pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input
+                id="login-password"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="current-password"
+                placeholder="••••••••"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              />
+              <button
+                type="button"
+                data-toggle-password="login-password"
+                aria-label="Toggle password visibility"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+              >
+                <i class="fa-solid fa-eye text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <button
+            id="login-submit-btn"
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[0.99] disabled:opacity-60"
+          >
+            <span>Sign In to Dashboard</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </form>
+
+        <!-- FORM 2: SIGN UP (With Explicit Role Selector: Donor vs NGO) -->
+        <form id="signup-form" role="tabpanel" aria-labelledby="mode-signup-btn" class="hidden form-fade mt-5 space-y-4">
+          <div>
+            <label for="signup-name" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Full Name / Organization Name
+            </label>
+            <div class="relative mt-1.5">
+              <i class="fa-solid fa-user pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input
+                id="signup-name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="e.g., Green Grocery Store or Harbor Hope Shelter"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              />
+            </div>
+          </div>
+
+          <!-- Explicit Account Role Profile Selector -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Account Role Profile
+            </span>
+            <div class="mt-1.5 grid grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="accountRole" value="donor" checked class="peer sr-only" />
+                <div class="flex items-center gap-2.5 rounded-xl border-2 border-slate-200 bg-white p-3 transition peer-checked:border-emerald-600 peer-checked:bg-emerald-50/70 hover:border-emerald-300">
+                  <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                    <i class="fa-solid fa-store text-xs"></i>
+                  </div>
+                  <div class="leading-tight">
+                    <span class="block text-xs font-bold text-slate-900">Donor</span>
+                    <span class="block text-[10px] text-slate-500">Restaurant, Grocery Store</span>
+                  </div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="accountRole" value="ngo" class="peer sr-only" />
+                <div class="flex items-center gap-2.5 rounded-xl border-2 border-slate-200 bg-white p-3 transition peer-checked:border-amber-500 peer-checked:bg-amber-50/70 hover:border-amber-300">
+                  <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
+                    <i class="fa-solid fa-hand-holding-heart text-xs"></i>
+                  </div>
+                  <div class="leading-tight">
+                    <span class="block text-xs font-bold text-slate-900">NGO</span>
+                    <span class="block text-[10px] text-slate-500">Shelters, Food Banks</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="signup-email" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Email Address
+            </label>
+            <div class="relative mt-1.5">
+              <i class="fa-solid fa-envelope pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input
+                id="signup-email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="you@organization.org"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="signup-password" class="block text-xs font-semibold uppercase tracking-wide text-slate-700">
+              Password
+            </label>
+            <div class="relative mt-1.5">
+              <i class="fa-solid fa-lock pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input
+                id="signup-password"
+                type="password"
+                required
+                minlength="6"
+                autocomplete="new-password"
+                placeholder="Minimum 6 characters"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              />
+              <button
+                type="button"
+                data-toggle-password="signup-password"
+                aria-label="Toggle password visibility"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+              >
+                <i class="fa-solid fa-eye text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <button
+            id="signup-submit-btn"
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[0.99] disabled:opacity-60"
+          >
+            <span>Create Account</span>
+            <i class="fa-solid fa-circle-check text-xs"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST FEEDBACK CONTAINER
+  ========================================================== -->
+  <div
+    id="toast-container"
+    aria-live="polite"
+    aria-atomic="true"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 flex w-full max-w-sm flex-col gap-2.5 px-4 sm:px-0"
+  ></div>
+
+  <!-- =========================================================
+       FIREBASE v10+ AUTH, FIRESTORE & ROLE ROUTING ARCHITECTURE
+  ========================================================== -->
+  <script type="module">
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // ---------------------------------------------------------
+    // 1. FIREBASE CONFIGURATION (Replace with your Console Keys)
+    // ---------------------------------------------------------
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const isFirebaseConfigured = Boolean(
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.includes("YOUR_") &&
+      firebaseConfig.projectId &&
+      !firebaseConfig.projectId.includes("YOUR_")
+    );
+
+    let auth = null;
+    let db = null;
+
+    if (isFirebaseConfigured) {
+      const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      window.auth = auth;
+      window.db = db;
+    } else {
+      console.warn(
+        "[FoodBridge] Replace `firebaseConfig` placeholders in index.html with your Firebase Console keys to enable live Auth & Firestore routing."
+      );
+    }
+
+    // ---------------------------------------------------------
+    // 2. TOAST & ERROR HELPERS
+    // ---------------------------------------------------------
+    const toastContainer = document.getElementById("toast-container");
+    const authErrorBox = document.getElementById("auth-error-box");
+    const authErrorText = document.getElementById("auth-error-text");
+
+    function showToast(title, message, variant = "success") {
+      const isError = variant === "error";
+      const toast = document.createElement("div");
+      toast.className = `toast-enter pointer-events-auto flex items-start gap-3 rounded-2xl border ${
+        isError ? "border-rose-200" : "border-emerald-200"
+      } bg-white p-4 shadow-xl`;
+      toast.setAttribute("role", "status");
+      toast.innerHTML = `
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+          isError ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-700"
+        }">
+          <i class="fa-solid ${isError ? "fa-circle-exclamation" : "fa-circle-check"}"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="font-display text-sm font-bold text-slate-900"></p>
+          <p class="mt-0.5 text-xs text-slate-600 leading-relaxed"></p>
+        </div>
+        <button type="button" aria-label="Close notification" class="toast-close rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+      `;
+      toast.querySelector("p:first-child").textContent = title;
+      toast.querySelector("p:last-child").textContent = message;
+
+      toastContainer.appendChild(toast);
+      const close = () => {
+        toast.classList.add("opacity-0", "translate-y-2", "transition", "duration-200");
+        setTimeout(() => toast.remove(), 200);
+      };
+      toast.querySelector(".toast-close").addEventListener("click", close);
+      setTimeout(close, 4500);
+    }
+
+    function setModalError(message) {
+      if (!message) {
+        authErrorBox.classList.add("hidden");
+        authErrorText.textContent = "";
+      } else {
+        authErrorText.textContent = message;
+        authErrorBox.classList.remove("hidden");
+      }
+    }
+
+    function mapAuthError(error) {
+      const code = error && error.code ? error.code : "";
+      const map = {
+        "auth/invalid-credential": "Invalid email or password. Please check your credentials.",
+        "auth/user-not-found": "No account found with that email address.",
+        "auth/wrong-password": "Incorrect password. Please try again.",
+        "auth/email-already-in-use": "That email is already registered. Try logging in instead.",
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/weak-password": "Password must be at least 6 characters long.",
+        "auth/too-many-requests": "Too many attempts. Please wait a moment and try again.",
+        "auth/network-request-failed": "Network error. Check your internet connection."
+      };
+      return map[code] || error?.message || "Authentication failed. Please try again.";
+    }
+
+    // ---------------------------------------------------------
+    // 3. LOOP-SAFE ROLE ROUTING & SESSION PROTECTOR
+    // ---------------------------------------------------------
+    // Prevents `onAuthStateChanged` from firing a lookup while `signUpUser`
+    // is still writing the user's Firestore role document.
+    let isSigningUp = false;
+    let isRedirecting = false;
+
+    async function routeUserByRole(user) {
+      if (!user || !db || isRedirecting) return;
+
+      try {
+        const userSnap = await getDoc(doc(db, "users", user.uid));
+
+        if (!userSnap.exists()) {
+          // Avoid infinite loop if Auth user exists without a Firestore role doc
+          setModalError("User role profile not found. Please sign up again.");
+          await signOut(auth);
+          return;
+        }
+
+        const { role } = userSnap.data();
+
+        if (role === "donor") {
+          isRedirecting = true;
+          window.location.replace("donor.html");
+          return;
+        }
+
+        if (role === "ngo") {
+          isRedirecting = true;
+          window.location.replace("ngo.html");
+          return;
+        }
+
+        // Unrecognized role safeguard
+        setModalError("Unrecognized account role. Signing out safely.");
+        await signOut(auth);
+      } catch (err) {
+        console.error("[FoodBridge] Role lookup failed:", err);
+        showToast("Session Check Error", mapAuthError(err), "error");
+      }
+    }
+
+    // Route Protector: Runs automatically on page load
+    if (auth && db) {
+      onAuthStateChanged(auth, async (user) => {
+        if (!user || isSigningUp || isRedirecting) {
+          // Not logged in (or sign-up write still in flight) -> stay safely on index.html
+          return;
+        }
+        await routeUserByRole(user);
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 4. MODAL UI, FORM TOGGLES & AUTH SUBMISSIONS
+    // ---------------------------------------------------------
+    const authModal = document.getElementById("auth-modal");
+    const authBackdrop = document.getElementById("auth-backdrop");
+    const authCloseBtn = document.getElementById("auth-close-btn");
+    const modalTitle = document.getElementById("auth-modal-title");
+    const modalSubtitle = document.getElementById("auth-modal-subtitle");
+
+    const modeLoginBtn = document.getElementById("mode-login-btn");
+    const modeSignupBtn = document.getElementById("mode-signup-btn");
+    const loginForm = document.getElementById("login-form");
+    const signupForm = document.getElementById("signup-form");
+    const loginSubmitBtn = document.getElementById("login-submit-btn");
+    const signupSubmitBtn = document.getElementById("signup-submit-btn");
+
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const mobileMenuIcon = document.getElementById("mobile-menu-icon");
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add("hidden");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+      mobileMenuIcon.className = "fa-solid fa-bars text-base";
+    }
+
+    mobileMenuBtn.addEventListener("click", () => {
+      const isClosed = mobileMenu.classList.contains("hidden");
+      mobileMenu.classList.toggle("hidden", !isClosed);
+      mobileMenuBtn.setAttribute("aria-expanded", String(isClosed));
+      mobileMenuIcon.className = isClosed ? "fa-solid fa-xmark text-base" : "fa-solid fa-bars text-base";
+    });
+
+    document.querySelectorAll(".mobile-link").forEach((el) => {
+      el.addEventListener("click", closeMobileMenu);
+    });
+
+    function setAuthMode(mode, rolePreset = null) {
+      setModalError("");
+      const isLogin = mode === "login";
+
+      modeLoginBtn.setAttribute("aria-selected", String(isLogin));
+      modeSignupBtn.setAttribute("aria-selected", String(!isLogin));
+
+      if (isLogin) {
+        modeLoginBtn.className = "rounded-xl bg-white py-2.5 text-sm font-bold text-emerald-700 shadow-sm transition";
+        modeSignupBtn.className = "rounded-xl py-2.5 text-sm font-semibold text-slate-600 transition hover:text-slate-900";
+        loginForm.classList.remove("hidden");
+        signupForm.classList.add("hidden");
+        modalTitle.textContent = "Welcome Back";
+        modalSubtitle.textContent = "Sign in to access your FoodBridge dashboard";
+      } else {
+        modeSignupBtn.className = "rounded-xl bg-white py-2.5 text-sm font-bold text-emerald-700 shadow-sm transition";
+        modeLoginBtn.className = "rounded-xl py-2.5 text-sm font-semibold text-slate-600 transition hover:text-slate-900";
+        signupForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+        modalTitle.textContent = "Create Your Account";
+        modalSubtitle.textContent = "Choose Donor or NGO to get started";
+
+        if (rolePreset) {
+          const radio = signupForm.querySelector(`input[name="accountRole"][value="${rolePreset}"]`);
+          if (radio) radio.checked = true;
+        }
+      }
+    }
+
+    function openAuthModal(mode = "login", rolePreset = null) {
+      closeMobileMenu();
+      setAuthMode(mode, rolePreset);
+      authModal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+      const targetInput = mode === "login"
+        ? document.getElementById("login-email")
+        : document.getElementById("signup-name");
+      setTimeout(() => targetInput.focus(), 50);
+    }
+
+    function closeAuthModal() {
+      authModal.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+      setModalError("");
+    }
+
+    document.querySelectorAll("[data-auth-trigger]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openAuthModal(btn.dataset.authTrigger, btn.dataset.authRole || null);
+      });
+    });
+
+    modeLoginBtn.addEventListener("click", () => setAuthMode("login"));
+    modeSignupBtn.addEventListener("click", () => setAuthMode("signup"));
+    authCloseBtn.addEventListener("click", closeAuthModal);
+    authBackdrop.addEventListener("click", closeAuthModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !authModal.classList.contains("hidden")) {
+        closeAuthModal();
+      }
+    });
+
+    // Password visibility toggle
+    document.querySelectorAll("[data-toggle-password]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.togglePassword);
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.innerHTML = `<i class="fa-solid ${show ? "fa-eye-slash" : "fa-eye"} text-xs"></i>`;
+      });
+    });
+
+    // Sign Up Form Handler
+    signupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setModalError("");
+
+      if (!isFirebaseConfigured || !auth || !db) {
+        setModalError("Firebase is not configured yet. Add your Firebase Console keys in index.html.");
+        return;
+      }
+
+      const fullName = document.getElementById("signup-name").value.trim();
+      const email = document.getElementById("signup-email").value.trim().toLowerCase();
+      const password = document.getElementById("signup-password").value;
+      const role = signupForm.querySelector('input[name="accountRole"]:checked')?.value || "donor";
+
+      const originalBtnHTML = signupSubmitBtn.innerHTML;
+      signupSubmitBtn.disabled = true;
+      signupSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Creating Account...</span>';
+
+      isSigningUp = true;
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(cred.user, { displayName: fullName });
+
+        // Write role profile document inside Firestore `users` collection
+        await setDoc(doc(db, "users", cred.user.uid), {
+          fullName,
+          email,
+          role,
+          createdAt: new Date()
+        });
+
+        showToast("Account Created!", `Welcome, ${fullName}. Redirecting to your ${role.toUpperCase()} dashboard...`);
+        isSigningUp = false;
+        await routeUserByRole(cred.user);
+      } catch (err) {
+        isSigningUp = false;
+        const msg = mapAuthError(err);
+        setModalError(msg);
+        showToast("Sign-Up Error", msg, "error");
+        signupSubmitBtn.disabled = false;
+        signupSubmitBtn.innerHTML = originalBtnHTML;
+      }
+    });
+
+    // Login Form Handler
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setModalError("");
+
+      if (!isFirebaseConfigured || !auth || !db) {
+        setModalError("Firebase is not configured yet. Add your Firebase Console keys in index.html.");
+        return;
+      }
+
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const password = document.getElementById("login-password").value;
+
+      const originalBtnHTML = loginSubmitBtn.innerHTML;
+      loginSubmitBtn.disabled = true;
+      loginSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Signing In...</span>';
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        showToast("Signed In", "Checking your role and opening your dashboard...");
+        await routeUserByRole(cred.user);
+      } catch (err) {
+        const msg = mapAuthError(err);
+        setModalError(msg);
+        showToast("Login Error", msg, "error");
+        loginSubmitBtn.disabled = false;
+        loginSubmitBtn.innerHTML = originalBtnHTML;
+      }
+    });
+
+    // ---------------------------------------------------------
+    // 5. LIVE IMPACT COUNTERS (Count-Up + Real-Time Interval)
+    // ---------------------------------------------------------
+    const stats = {
+      pounds: 248640,
+      meals: 207200,
+      donors: 418,
+      shelters: 164
+    };
+
+    const poundsEl = document.getElementById("counter-pounds");
+    const mealsEl = document.getElementById("counter-meals");
+    const donorsEl = document.getElementById("counter-donors");
+    const sheltersEl = document.getElementById("counter-shelters");
+
+    function animateCountUp(el, target, duration = 1100) {
+      const startTime = performance.now();
+      function frame(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(target * eased).toLocaleString();
+        if (progress < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          el.textContent = target.toLocaleString();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    let hasCountedUp = false;
+    const impactObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !hasCountedUp) {
+            hasCountedUp = true;
+            animateCountUp(poundsEl, stats.pounds);
+            animateCountUp(mealsEl, stats.meals);
+            animateCountUp(donorsEl, stats.donors, 900);
+            animateCountUp(sheltersEl, stats.shelters, 900);
+            impactObserver.disconnect();
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    impactObserver.observe(document.getElementById("impact"));
+
+    setInterval(() => {
+      if (!hasCountedUp) return;
+      stats.pounds += Math.floor(Math.random() * 5) + 2;
+      poundsEl.textContent = stats.pounds.toLocaleString();
+      poundsEl.classList.remove("tick-flash");
+      void poundsEl.offsetWidth;
+      poundsEl.classList.add("tick-flash");
+    }, 3500);
+  </script>
+</body>
+</html>
